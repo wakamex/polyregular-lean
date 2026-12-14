@@ -83,6 +83,16 @@ The reader keeps 21 bits about the marks it has seen and is proved correct
 for every splitting into blocks. This covers one function, not the general
 translation above.
 
+### Formalized MSO bridge
+
+[`MSO_BRIDGE.md`](MSO_BRIDGE.md) summarizes the 15 added `MSO*.lean` modules
+(2,069 lines, zero changes to upstream files), which formalize finite-word MSO
+interpretations ([`MSOStatement.lean`](MSOStatement.lean), 179 lines), prove
+the finite-word Buchi theorem, and compile any valid MSO interpretation into
+`Words.Interpretation` ([`MSOBridge.lean`](MSOBridge.lean)) to give a
+computable `Decidable (∀ w, f w = g w)` directly on standard MSO
+interpretations, verified on squaring in [`MSOWitness.lean`](MSOWitness.lean).
+
 ## How the proof works
 
 1. **Bound the shape of a counterexample.** [Cover.lean](Cover.lean)
